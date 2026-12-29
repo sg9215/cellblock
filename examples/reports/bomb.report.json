@@ -1,0 +1,24 @@
+{
+  "skill": "cellblock",
+  "version": "1.0.0",
+  "file": "examples/fixtures/bomb.xlsx",
+  "verdict": "REFUSED - FAIL-CLOSED",
+  "refused": true,
+  "refusal_reason": "part pad.bin has a 1026:1 compression ratio (budget 200:1) - bomb-shaped",
+  "refusal_code": "BUDGET",
+  "finding_count": 0,
+  "findings": [],
+  "overflow": false,
+  "stats": {
+    "sheets": 0,
+    "visible_sheets": 0,
+    "hidden_sheets": 0,
+    "cells_scanned": 0,
+    "formulas": 0,
+    "shared_strings": 0,
+    "external_links": 0,
+    "hyperlink_rels": 0,
+    "zip_entries": 2
+  },
+  "provenance": {}
+}
