@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 cellblock.py --version
+      - name: Unit and adversarial tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fixtures rebuild byte-for-byte; committed reports replay
+        run: bash examples/replay.sh
+      - name: Clean control audits CLEAN; hostile showcase quarantined
+        run: |
+          grep -q '"verdict": "CLEAN"' examples/reports/revenue-clean.report.json
+          grep -q '"verdict": "QUARANTINE (CRITICAL)"' examples/reports/quarterly-payouts.report.json
+          grep -q '"finding_count": 17' examples/reports/quarterly-payouts.report.json
+          grep -q '"refused": true' examples/reports/bomb.report.json
+          grep -q '"refused": true' examples/reports/encrypted.report.json
+      - name: Reports contain no unmasked synthetic credential
+        run: |
+          ! grep -R "ghp_TESTTEST" examples/reports/ \
+            && ! grep -R "TESTTEST" examples/reports/ \
+            && echo "reports: no synthetic secrets rendered"
