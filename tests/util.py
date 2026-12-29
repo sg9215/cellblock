@@ -67,11 +67,11 @@ class MiniXlsx:
                 attrs.append(f's="{esc(c["s"])}"')
             inner = ""
             if c.get("f") is not None:
-                inner += f"<f>{esc(c["f"])}</f>"
+                inner += f'<f>{esc(c["f"])}</f>'
             if c.get("v") is not None:
-                inner += f"<v>{esc(c["v"])}</v>"
+                inner += f'<v>{esc(c["v"])}</v>'
             if c.get("is") is not None:
-                inner += f"<is><t>{esc(c["is"])}</t></is>"
+                inner += f'<is><t>{esc(c["is"])}</t></is>'
             cells.append(f'<c {" ".join(attrs)}>{inner}</c>')
         return (XML_DECL +
                 f'<worksheet xmlns="{NS_MAIN}">'
