@@ -1,0 +1,24 @@
+{
+  "skill": "cellblock",
+  "version": "1.0.0",
+  "file": "examples/fixtures/revenue-clean.xlsx",
+  "verdict": "CLEAN",
+  "refused": false,
+  "refusal_reason": null,
+  "refusal_code": null,
+  "finding_count": 0,
+  "findings": [],
+  "overflow": false,
+  "stats": {
+    "sheets": 2,
+    "visible_sheets": 2,
+    "hidden_sheets": 0,
+    "cells_scanned": 21,
+    "formulas": 5,
+    "shared_strings": 9,
+    "external_links": 0,
+    "hyperlink_rels": 0,
+    "zip_entries": 7
+  },
+  "provenance": {}
+}
